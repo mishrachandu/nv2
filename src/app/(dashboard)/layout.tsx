@@ -74,7 +74,7 @@ export default async function DashboardLayout({
 
   return (
     <div className="relative h-screen bg-background text-foreground flex overflow-hidden cyber-grid">
-      <Toaster theme="dark" position="top-center" richColors />
+      <Toaster theme="dark" position="top-center" richColors closeButton visibleToasts={5} />
       <PusherListener />
       {/* ── Premium Background Glow Shapes ── */}
       <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-[#8FC3DE]/5 rounded-full filter blur-[120px] pointer-events-none select-none" />

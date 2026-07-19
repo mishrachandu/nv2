@@ -67,6 +67,15 @@ export function PusherListener() {
             toast.dismiss(t);
           }}
           className="flex items-center gap-3 bg-neutral-900 border border-neutral-700 shadow-2xl rounded-xl p-3 w-80 cursor-pointer"
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              go();
+              toast.dismiss(t);
+            }
+          }}
         >
           {image ? (
             /* eslint-disable-next-line @next/next/no-img-element */
@@ -97,11 +106,13 @@ export function PusherListener() {
               toast.dismiss(t);
             }}
             className="shrink-0 text-neutral-500 hover:text-neutral-300 transition-colors p-1"
+            aria-label="Close notification"
+            type="button"
           >
             <X className="h-3.5 w-3.5" />
           </button>
         </div>
-      ));
+      ), { duration: 5000 });
 
       // 2. Native OS push notification — same title/body/image as the toast
       if (
